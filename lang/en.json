@@ -1,3 +1,33 @@
 {
-    "LIBRARIAN.HandoutSheet": "Handout Sheet"
+    "LIBRARIAN.HandoutSheet": "Handout Sheet",
+    "LIBRARIAN.GMView": "GM View",
+    "LIBRARIAN.ToggleGMView": "Toggle GM Configuration View",
+    "LIBRARIAN.TogglePlaintext": "Toggle Plaintext Mode",
+    "LIBRARIAN.PlaintextMode": "Plaintext Mode",
+
+    "LIBRARIAN.Settings.PlaintextMode.Name": "Plaintext Mode",
+    "LIBRARIAN.Settings.PlaintextMode.Hint": "Display handouts in a simple, accessible plaintext format without decorative images.",
+
+    "LIBRARIAN.Config.Title": "Handout Configuration",
+    "LIBRARIAN.Config.BackgroundImage": "Background Image",
+    "LIBRARIAN.Config.SelectImage": "Select Image",
+    "LIBRARIAN.Config.Hue": "Hue Shift",
+    "LIBRARIAN.Config.LockAspectRatio": "Lock Aspect Ratio",
+    "LIBRARIAN.Config.AllowResize": "Allow Resize",
+    "LIBRARIAN.Config.Width": "Width",
+    "LIBRARIAN.Config.Height": "Height",
+
+    "LIBRARIAN.Templates.Title": "Load Template",
+    "LIBRARIAN.Templates.Select": "Select a template...",
+    "LIBRARIAN.Templates.Parchment": "Parchment",
+    "LIBRARIAN.Templates.TornPage": "Torn Page",
+    "LIBRARIAN.Templates.Book": "Book Page",
+    "LIBRARIAN.Templates.Letter": "Letter",
+    "LIBRARIAN.Templates.Scroll": "Scroll",
+    "LIBRARIAN.Templates.Export": "Export Template",
+
+    "LIBRARIAN.TemplateExported": "Template configuration copied to clipboard!",
+
+    "LIBRARIAN.ItemName": "Item Name",
+    "LIBRARIAN.Description": "Description"
 }

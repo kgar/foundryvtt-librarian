@@ -1,1 +1,435 @@
-/* TODO: Make cool styles */
+/* ========================================
+   Librarian Handout Sheet Styles
+   ======================================== */
+
+/* ========================================
+   PLAYER HANDOUT VIEW
+   ======================================== */
+
+.librarian-handout {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 4px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+  resize: both;
+  min-width: 300px;
+  min-height: 400px;
+}
+
+.handout-background {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  z-index: 0;
+}
+
+.handout-content {
+  position: relative;
+  z-index: 1;
+  padding: 40px 50px;
+  height: 100%;
+  overflow-y: auto;
+  overflow-x: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.handout-controls {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  display: flex;
+  gap: 5px;
+  z-index: 10;
+}
+
+.handout-controls button {
+  background: rgba(0, 0, 0, 0.5);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #fff;
+  padding: 6px 10px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.handout-controls button:hover {
+  background: rgba(0, 0, 0, 0.7);
+  border-color: rgba(255, 255, 255, 0.4);
+}
+
+.handout-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 20px;
+  gap: 15px;
+}
+
+.handout-image {
+  max-width: 150px;
+  max-height: 150px;
+  object-fit: contain;
+  border-radius: 4px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+.handout-title {
+  font-family: "Modesto Condensed", "Palatino Linotype", serif;
+  font-size: 2.5em;
+  font-weight: bold;
+  text-align: center;
+  margin: 0;
+  color: #3a2a1a;
+  text-shadow: 1px 1px 2px rgba(255, 255, 255, 0.5);
+  line-height: 1.2;
+}
+
+.handout-body {
+  font-family: "Signika", "Palatino Linotype", serif;
+  font-size: 1em;
+  line-height: 1.6;
+  color: #2a1a0a;
+  text-align: justify;
+  flex: 1;
+}
+
+.handout-body h1,
+.handout-body h2,
+.handout-body h3,
+.handout-body h4 {
+  font-family: "Modesto Condensed", "Palatino Linotype", serif;
+  color: #3a2a1a;
+  margin-top: 1em;
+  margin-bottom: 0.5em;
+}
+
+.handout-body p {
+  margin-bottom: 0.8em;
+}
+
+.handout-body strong {
+  font-weight: 700;
+  color: #1a0a00;
+}
+
+.handout-body em {
+  font-style: italic;
+}
+
+.handout-body ul,
+.handout-body ol {
+  margin-left: 1.5em;
+  margin-bottom: 0.8em;
+}
+
+/* ========================================
+   GM CONFIGURATION VIEW
+   ======================================== */
+
+.librarian-gm-config {
+  padding: 20px;
+  background: var(--color-bg);
+  color: var(--color-text-primary);
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.config-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid var(--color-border-dark);
+}
+
+.config-header h2 {
+  margin: 0;
+  font-size: 1.5em;
+  font-weight: bold;
+}
+
+.config-section {
+  background: var(--color-bg-light);
+  padding: 20px;
+  border-radius: 4px;
+  margin-bottom: 20px;
+  border: 1px solid var(--color-border-light);
+}
+
+.config-group {
+  margin-bottom: 15px;
+}
+
+.config-group:last-child {
+  margin-bottom: 0;
+}
+
+.config-group label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 5px;
+  color: var(--color-text-primary);
+}
+
+.config-row {
+  display: flex;
+  gap: 15px;
+}
+
+.config-row .config-group {
+  flex: 1;
+}
+
+.template-controls,
+.image-controls {
+  display: flex;
+  gap: 8px;
+}
+
+.template-select,
+.dimension-input,
+.image-path {
+  flex: 1;
+  padding: 6px 10px;
+  border: 1px solid var(--color-border-dark);
+  border-radius: 4px;
+  background: var(--color-bg);
+  color: var(--color-text-primary);
+  font-size: 0.9em;
+}
+
+.export-template,
+.select-image {
+  padding: 6px 12px;
+  background: var(--color-button-primary);
+  border: 1px solid var(--color-border-dark);
+  border-radius: 4px;
+  cursor: pointer;
+  color: var(--color-text-light);
+  transition: all 0.2s;
+}
+
+.export-template:hover,
+.select-image:hover {
+  background: var(--color-button-primary-hover);
+}
+
+.image-preview {
+  margin-top: 10px;
+  border: 1px solid var(--color-border-dark);
+  border-radius: 4px;
+  padding: 10px;
+  background: var(--color-bg);
+  text-align: center;
+}
+
+.image-preview img {
+  max-width: 100%;
+  max-height: 200px;
+  object-fit: contain;
+  border-radius: 4px;
+}
+
+.hue-slider {
+  width: 100%;
+  cursor: pointer;
+}
+
+.checkbox-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.checkbox-group input[type="checkbox"] {
+  width: auto;
+  margin: 0;
+  cursor: pointer;
+}
+
+.checkbox-group label {
+  margin: 0;
+  font-weight: normal;
+  cursor: pointer;
+}
+
+.preview-section {
+  margin-top: 20px;
+  padding: 20px;
+  background: var(--color-bg-light);
+  border-radius: 4px;
+  border: 1px solid var(--color-border-light);
+}
+
+.preview-section h3 {
+  margin-top: 0;
+  margin-bottom: 15px;
+  font-size: 1.2em;
+  font-weight: bold;
+}
+
+.handout-preview {
+  position: relative;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  border-radius: 4px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+  overflow: hidden;
+  margin: 0 auto;
+}
+
+.handout-content-preview {
+  position: relative;
+  z-index: 1;
+  padding: 40px 50px;
+  height: 100%;
+  overflow: hidden;
+}
+
+.handout-content-preview h2 {
+  font-family: "Modesto Condensed", "Palatino Linotype", serif;
+  font-size: 2em;
+  text-align: center;
+  margin: 0 0 15px 0;
+  color: #3a2a1a;
+  text-shadow: 1px 1px 2px rgba(255, 255, 255, 0.5);
+}
+
+.handout-description {
+  font-family: "Signika", "Palatino Linotype", serif;
+  font-size: 0.9em;
+  line-height: 1.6;
+  color: #2a1a0a;
+  text-align: justify;
+  max-height: 300px;
+  overflow-y: auto;
+}
+
+/* ========================================
+   PLAINTEXT VIEW
+   ======================================== */
+
+.librarian-plaintext {
+  padding: 30px;
+  background: #ffffff;
+  color: #000000;
+  max-width: 800px;
+  margin: 0 auto;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen,
+    Ubuntu, Cantarell, sans-serif;
+  line-height: 1.8;
+}
+
+.plaintext-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  padding-bottom: 15px;
+  border-bottom: 2px solid #333;
+}
+
+.plaintext-title {
+  font-size: 2em;
+  font-weight: bold;
+  margin: 0;
+  color: #000;
+}
+
+.plaintext-toggle {
+  background: #f0f0f0;
+  border: 1px solid #ccc;
+  padding: 8px 12px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.plaintext-toggle:hover {
+  background: #e0e0e0;
+  border-color: #999;
+}
+
+.plaintext-content {
+  font-size: 1.1em;
+  color: #000;
+}
+
+.plaintext-content h1,
+.plaintext-content h2,
+.plaintext-content h3,
+.plaintext-content h4 {
+  margin-top: 1em;
+  margin-bottom: 0.5em;
+  color: #000;
+}
+
+.plaintext-content p {
+  margin-bottom: 1em;
+}
+
+.plaintext-content ul,
+.plaintext-content ol {
+  margin-left: 2em;
+  margin-bottom: 1em;
+}
+
+.plaintext-content a {
+  color: #0066cc;
+  text-decoration: underline;
+}
+
+/* ========================================
+   SCROLLBAR STYLING
+   ======================================== */
+
+.handout-content::-webkit-scrollbar,
+.handout-description::-webkit-scrollbar {
+  width: 8px;
+}
+
+.handout-content::-webkit-scrollbar-track,
+.handout-description::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.1);
+  border-radius: 4px;
+}
+
+.handout-content::-webkit-scrollbar-thumb,
+.handout-description::-webkit-scrollbar-thumb {
+  background: rgba(58, 42, 26, 0.5);
+  border-radius: 4px;
+}
+
+.handout-content::-webkit-scrollbar-thumb:hover,
+.handout-description::-webkit-scrollbar-thumb:hover {
+  background: rgba(58, 42, 26, 0.7);
+}
+
+/* ========================================
+   RESPONSIVE ADJUSTMENTS
+   ======================================== */
+
+@media (max-width: 600px) {
+  .handout-content {
+    padding: 20px 30px;
+  }
+
+  .handout-title {
+    font-size: 2em;
+  }
+
+  .config-row {
+    flex-direction: column;
+    gap: 0;
+  }
+}

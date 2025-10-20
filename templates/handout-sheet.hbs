@@ -1,4 +1,137 @@
-<div>
-  <h1>Behold</h1>
-  <p>To Do: Make a cool handout sheet.</p>
-</div>
+{{!-- Plaintext Mode --}}
+{{#if plaintextMode}}
+  <div class="librarian-plaintext">
+    <header class="plaintext-header">
+      <h1 class="plaintext-title">{{item.name}}</h1>
+      {{#if isGM}}
+        <button type="button" class="plaintext-toggle" data-action="togglePlaintext" data-tooltip="{{localize 'LIBRARIAN.TogglePlaintext'}}">
+          <i class="fa-solid fa-file-lines"></i>
+        </button>
+      {{/if}}
+    </header>
+    <div class="plaintext-content">
+      {{{description}}}
+    </div>
+  </div>
+
+{{!-- GM Configuration View --}}
+{{else if gmViewActive}}
+  <div class="librarian-gm-config">
+    <div class="config-header">
+      <h2>{{localize "LIBRARIAN.Config.Title"}}</h2>
+      <button type="button" class="plaintext-toggle" data-action="togglePlaintext" data-tooltip="{{localize 'LIBRARIAN.TogglePlaintext'}}">
+        <i class="fa-solid fa-file-lines"></i>
+      </button>
+    </div>
+
+    <div class="config-section">
+      <div class="config-group">
+        <label>{{localize "LIBRARIAN.Templates.Title"}}</label>
+        <div class="template-controls">
+          <select name="template" data-action="loadTemplate" class="template-select">
+            <option value="">{{localize "LIBRARIAN.Templates.Select"}}</option>
+            {{#each templates}}
+              <option value="{{this.id}}">{{this.name}}</option>
+            {{/each}}
+          </select>
+          <button type="button" class="export-template" data-action="exportTemplate" data-tooltip="{{localize 'LIBRARIAN.Templates.Export'}}">
+            <i class="fa-solid fa-download"></i>
+          </button>
+        </div>
+      </div>
+
+      <div class="config-group">
+        <label>{{localize "LIBRARIAN.Config.BackgroundImage"}}</label>
+        <div class="image-controls">
+          <input type="text" name="config.backgroundImage" value="{{config.backgroundImage}}" readonly class="image-path" />
+          <button type="button" class="select-image" data-action="selectBackgroundImage" data-tooltip="{{localize 'LIBRARIAN.Config.SelectImage'}}">
+            <i class="fa-solid fa-image"></i>
+          </button>
+        </div>
+        <div class="image-preview">
+          <img src="{{config.backgroundImage}}" alt="Background Preview" style="filter: hue-rotate({{config.hue}}deg);" />
+        </div>
+      </div>
+
+      <div class="config-group">
+        <label>{{localize "LIBRARIAN.Config.Hue"}} ({{config.hue}}°)</label>
+        <input type="range" name="config.hue" value="{{config.hue}}" min="-180" max="180" step="1" class="hue-slider" />
+      </div>
+
+      <div class="config-row">
+        <div class="config-group">
+          <label>{{localize "LIBRARIAN.Config.Width"}}</label>
+          <input type="text" name="config.width" value="{{config.width}}" class="dimension-input" />
+        </div>
+
+        <div class="config-group">
+          <label>{{localize "LIBRARIAN.Config.Height"}}</label>
+          <input type="text" name="config.height" value="{{config.height}}" class="dimension-input" />
+        </div>
+      </div>
+
+      <div class="config-row">
+        <div class="config-group checkbox-group">
+          <input type="checkbox" name="config.lockAspectRatio" {{checked config.lockAspectRatio}} id="lockAspect" />
+          <label for="lockAspect">{{localize "LIBRARIAN.Config.LockAspectRatio"}}</label>
+        </div>
+
+        <div class="config-group checkbox-group">
+          <input type="checkbox" name="config.allowResize" {{checked config.allowResize}} id="allowResize" />
+          <label for="allowResize">{{localize "LIBRARIAN.Config.AllowResize"}}</label>
+        </div>
+      </div>
+    </div>
+
+    <div class="preview-section">
+      <h3>Player Preview</h3>
+      <div class="handout-preview" style="
+        width: {{config.width}};
+        height: {{config.height}};
+        background-image: url('{{config.backgroundImage}}');
+        filter: hue-rotate({{config.hue}}deg);
+      ">
+        <div class="handout-content-preview">
+          <h2>{{item.name}}</h2>
+          <div class="handout-description">
+            {{{description}}}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+{{!-- Player Handout View --}}
+{{else}}
+  <div class="librarian-handout" style="
+    width: {{config.width}};
+    height: {{config.height}};
+    {{#unless config.allowResize}}resize: none;{{/unless}}
+  ">
+    <div class="handout-background" style="
+      background-image: url('{{config.backgroundImage}}');
+      filter: hue-rotate({{config.hue}}deg);
+    "></div>
+
+    <div class="handout-content">
+      {{#if isGM}}
+        <div class="handout-controls">
+          <button type="button" class="plaintext-toggle" data-action="togglePlaintext" data-tooltip="{{localize 'LIBRARIAN.TogglePlaintext'}}">
+            <i class="fa-solid fa-file-lines"></i>
+          </button>
+        </div>
+      {{/if}}
+
+      <header class="handout-header">
+        {{#if item.img}}
+          <img src="{{item.img}}" alt="{{item.name}}" class="handout-image" />
+        {{/if}}
+        <h1 class="handout-title">{{item.name}}</h1>
+      </header>
+
+      <div class="handout-body">
+        {{{description}}}
+      </div>
+    </div>
+  </div>
+{{/if}}
